@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuevas Generaciones PP Latina — Jóvenes construyendo el distrito</title>
+<meta name="description" content="Web oficial de Nuevas Generaciones del Partido Popular de Latina (Madrid). Noticias, foro, eventos, mesas informativas y cómo unirte a NNGG en tu distrito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="contenedor">
+    <div class="hero__grid">
+      <div>
+        <span class="eyebrow" style="background:rgba(255,255,255,.14);color:#fff">Nuevas Generaciones · Distrito de Latina</span>
+        <h1>La juventud que construye el futuro de Latina</h1>
+        <p class="lead">Somos jóvenes de Latina comprometidos con nuestro distrito. Debatimos, proponemos y actuamos. Si quieres aportar tus ideas y conocer gente con ganas de mejorar tu barrio, este es tu sitio.</p>
+        <div class="hero__acciones">
+          <a href="unete.html" class="btn btn--primario">Hazte de NNGG Latina</a>
+          <a href="foro.html" class="btn btn--fantasma">Entra al foro</a>
+        </div>
+        <div class="hero__stats" id="heroStats"></div>
+      </div>
+      <div class="hero__tarjeta">
+        <h3 style="display:flex;align-items:center;gap:.5rem">Próximos planes</h3>
+        <p style="color:#cfe3f5;font-size:.92rem;margin-bottom:1rem">Esto es lo que tenemos entre manos en el distrito:</p>
+        <div id="heroEventos"></div>
+        <a href="eventos.html" class="btn btn--fantasma btn--sm btn--bloque" style="margin-top:.5rem">Ver agenda completa</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUÉ HACEMOS ============ -->
+<section class="seccion">
+  <div class="contenedor">
+    <div class="centrado limitar-texto" style="margin-bottom:3rem">
+      <span class="eyebrow">Qué encontrarás aquí</span>
+      <h2>Una comunidad abierta y participativa</h2>
+      <p class="texto-suave">Toda la actividad de NNGG Latina en un mismo lugar: participa en los debates, entérate de lo que pasa y súmate a nuestras actividades.</p>
+    </div>
+    <div class="grid grid--3" id="gridServicios"></div>
+  </div>
+</section>
+
+<!-- ============ ÚLTIMAS NOTICIAS ============ -->
+<section class="seccion seccion--gris">
+  <div class="contenedor">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem">
+      <div>
+        <span class="eyebrow">Actualidad</span>
+        <h2 class="mb-0">Últimas noticias</h2>
+      </div>
+      <a href="noticias.html" class="btn btn--secundario">Todas las noticias</a>
+    </div>
+    <div class="grid grid--3" id="gridNoticias"></div>
+  </div>
+</section>
+
+<!-- ============ MESAS / MAPA TEASER ============ -->
+<section class="seccion">
+  <div class="contenedor">
+    <div class="grid grid--2" style="align-items:center;gap:3rem">
+      <div>
+        <span class="eyebrow">Estamos en tu barrio</span>
+        <h2>Mesas informativas por todo el distrito</h2>
+        <p class="texto-suave">Montamos mesas informativas en plazas y mercados de Latina para escuchar a los vecinos y dar a conocer nuestras propuestas. Consulta en el mapa dónde estamos y dónde nos encontrarás próximamente.</p>
+        <ul style="list-style:none;padding:0;margin:1.5rem 0">
+          <li style="display:flex;gap:.6rem;margin-bottom:.7rem"><span style="color:var(--azul-nngg)">✔</span> Puntos fijos cada fin de semana</li>
+          <li style="display:flex;gap:.6rem;margin-bottom:.7rem"><span style="color:var(--azul-nngg)">✔</span> Mesas especiales en eventos del barrio</li>
+          <li style="display:flex;gap:.6rem;margin-bottom:.7rem"><span style="color:var(--azul-nngg)">✔</span> Recogida de propuestas vecinales</li>
+        </ul>
+        <a href="mesas.html" class="btn btn--primario">Ver el mapa de mesas</a>
+      </div>
+      <div class="tarjeta" style="padding:0;overflow:hidden">
+        <div style="background:linear-gradient(135deg,var(--azul-nngg),var(--azul-pp));color:#fff;padding:2.5rem;text-align:center">
+          <div style="font-size:3rem;line-height:1">📍</div>
+          <h3 style="color:#fff;margin:1rem 0 .3rem">Encuéntranos en Latina</h3>
+          <p style="color:#e3f2fd;margin:0">Aluche · Lucero · Las Águilas · Puerta del Ángel · Campamento y más</p>
+        </div>
+        <div style="padding:1.5rem" id="miniMesas"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REDES ============ -->
+<section class="seccion seccion--gris">
+  <div class="contenedor">
+    <div class="centrado limitar-texto" style="margin-bottom:2.5rem">
+      <span class="eyebrow">Síguenos</span>
+      <h2>Conecta con NNGG Latina</h2>
+      <p class="texto-suave">Toda nuestra actividad del día a día está en redes. Síguenos y no te pierdas nada.</p>
+    </div>
+    <div class="redes-grid" data-redes></div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="seccion">
+  <div class="contenedor">
+    <div class="cta-final">
+      <h2>¿Te unes a nosotros?</h2>
+      <p class="limitar-texto" style="font-size:1.1rem">Da el paso. Ven a conocernos a la sede del distrito o inscríbete online. No hace falta experiencia previa, solo ganas de aportar.</p>
+      <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem">
+        <a href="unete.html" class="btn btn--fantasma" style="background:#fff;color:var(--azul-pp);border-color:#fff">Quiero unirme</a>
+        <a href="unete.html#sede" class="btn btn--fantasma">Visitar la sede</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  // Stats del hero
+  document.getElementById("heroStats").innerHTML = (CONFIG.stats||[]).map(function(s){
+    return '<div class="hero__stat"><b>'+esc(s.valor)+'</b><span>'+esc(s.etiqueta)+'</span></div>';
+  }).join("");
+
+  // Eventos en el hero (próximos 3)
+  document.getElementById("heroEventos").innerHTML = (EVENTOS||[]).slice(0,3).map(function(e){
+    var f = partesFecha(e.fecha);
+    return '<div style="display:flex;gap:.8rem;align-items:center;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.12)">'+
+      '<div style="text-align:center;min-width:42px"><div style="font-family:var(--titular);font-weight:800;font-size:1.3rem;color:#fff;line-height:1">'+f.dia+'</div><div style="font-size:.7rem;text-transform:uppercase;color:#9cc3e8">'+fechaCorta(e.fecha).split(" ")[1]+'</div></div>'+
+      '<div style="font-size:.9rem"><strong style="color:#fff;display:block">'+esc(e.titulo)+'</strong><span style="color:#9cc3e8">'+esc(e.hora)+' · '+esc(e.lugar)+'</span></div>'+
+    '</div>';
+  }).join("");
+
+  // Servicios
+  var servicios = [
+    { ic:"chat", t:"Foro de participación", d:"Debate, propón ideas y comparte información. Publicación para miembros, lectura abierta para todos.", h:"foro.html", cta:"Entrar al foro" },
+    { ic:"noticia", t:"Noticias", d:"Toda la actualidad de NNGG Latina y las novedades que afectan a la juventud del distrito.", h:"noticias.html", cta:"Leer noticias" },
+    { ic:"calendario", t:"Eventos", d:"Asambleas, charlas, actividades y convivencias. Apúntate y participa.", h:"eventos.html", cta:"Ver agenda" },
+    { ic:"mapa", t:"Mesas y mapa", d:"Dónde estamos y dónde montaremos mesas informativas por los barrios de Latina.", h:"mesas.html", cta:"Ver el mapa" },
+    { ic:"usuarios", t:"Únete / Sede", d:"Inscríbete online o pásate por la sede del distrito para formar parte de NNGG.", h:"unete.html", cta:"Cómo unirme" },
+    { ic:"megafono", t:"Redes sociales", d:"Síguenos en Instagram, TikTok, X y más. Todo nuestro día a día en tus manos.", h:"#", cta:"Seguirnos" }
+  ];
+  document.getElementById("gridServicios").innerHTML = servicios.map(function(s){
+    return '<div class="tarjeta"><div class="tarjeta__icono">'+IC[s.ic]+'</div>'+
+      '<h3>'+s.t+'</h3><p>'+s.d+'</p>'+
+      '<a href="'+s.h+'" class="btn btn--secundario btn--sm">'+s.cta+' '+IC.flecha+'</a></div>';
+  }).join("");
+
+  // Noticias (3 últimas)
+  document.getElementById("gridNoticias").innerHTML = (NOTICIAS||[]).slice(0,3).map(function(n){
+    return '<article class="tarjeta noticia">'+
+      '<div class="noticia__img">'+IC.noticia+'<span class="chip chip--noticia">'+esc(n.categoria)+'</span></div>'+
+      '<div class="noticia__cuerpo">'+
+        '<div class="noticia__fecha">'+fechaLarga(n.fecha)+'</div>'+
+        '<h3>'+esc(n.titulo)+'</h3><p>'+esc(n.resumen)+'</p>'+
+        '<a href="noticias.html#'+n.id+'" class="btn btn--secundario btn--sm">Leer más '+IC.flecha+'</a>'+
+      '</div></article>';
+  }).join("");
+
+  // Mini mesas
+  document.getElementById("miniMesas").innerHTML = (MESAS||[]).slice(0,3).map(function(m){
+    return '<div style="display:flex;gap:.6rem;padding:.5rem 0;border-bottom:1px solid var(--gris-borde)">'+
+      '<span style="color:var(--azul-nngg)">'+IC.pin+'</span>'+
+      '<div style="font-size:.88rem"><strong>'+esc(m.nombre)+'</strong><br><span class="texto-suave">'+esc(m.fecha)+'</span></div>'+
+    '</div>';
+  }).join("");
+});
+</script>
+</body>
+</html>

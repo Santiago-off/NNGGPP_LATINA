@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto — NNGG PP Latina</title>
+<meta name="description" content="Contacta con Nuevas Generaciones del PP de Latina. Escríbenos tus dudas, propuestas o para colaborar en el distrito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<header class="pagina-cab">
+  <div class="contenedor">
+    <div class="migas"><a href="index.html">Inicio</a> / Contacto</div>
+    <h1>Contacto</h1>
+    <p>¿Tienes una propuesta, una duda o quieres colaborar? Escríbenos. Leemos todo y respondemos.</p>
+  </div>
+</header>
+
+<section class="seccion">
+  <div class="contenedor">
+    <div class="grid grid--2" style="gap:2.5rem;align-items:start">
+      <div class="tarjeta">
+        <h2 style="font-size:1.5rem">Escríbenos</h2>
+        <form class="formulario" id="formContacto" style="margin-top:1rem">
+          <div class="fila-2">
+            <div class="campo"><label>Nombre <span class="req">*</span></label><input name="nombre" required></div>
+            <div class="campo"><label>Email <span class="req">*</span></label><input type="email" name="email" required></div>
+          </div>
+          <div class="campo"><label>Asunto</label>
+            <select name="asunto_tipo">
+              <option>Consulta general</option>
+              <option>Quiero colaborar en una mesa</option>
+              <option>Propuesta para el distrito</option>
+              <option>Prensa / medios</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="campo"><label>Mensaje <span class="req">*</span></label><textarea name="mensaje" required placeholder="Cuéntanos…"></textarea></div>
+          <div class="campo--check"><input type="checkbox" id="chk" required><label for="chk">Acepto la política de privacidad y el tratamiento de mis datos para responder a mi consulta. <span class="req">*</span></label></div>
+          <div class="form-ok"></div>
+          <div class="form-error"></div>
+          <button type="submit" class="btn btn--primario btn--bloque">Enviar mensaje</button>
+        </form>
+      </div>
+
+      <div>
+        <div class="caja-sede" style="margin-bottom:1.5rem">
+          <h3>Datos de contacto</h3>
+          <div class="dato-sede" id="cDir"></div>
+          <div class="dato-sede" id="cTel"></div>
+          <div class="dato-sede" id="cMail"></div>
+          <div class="dato-sede" id="cHor"></div>
+        </div>
+        <div class="tarjeta">
+          <h3>Más rápido por aquí</h3>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.3rem">
+            <a id="wa" class="btn btn--secundario btn--sm" target="_blank" rel="noopener" href="#">WhatsApp</a>
+            <a id="mail" class="btn btn--secundario btn--sm" href="#">Email directo</a>
+          </div>
+          <h4 style="font-family:var(--titular);margin:0 0 .7rem">Redes sociales</h4>
+          <div class="redes-grid" data-redes></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/formularios.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  var C=CONFIG, s=C.sede||{};
+  document.getElementById("cDir").innerHTML = IC.pin+'<div>'+esc(s.direccion||"")+'</div>';
+  document.getElementById("cTel").innerHTML = IC.tel+'<div><a href="tel:'+(C.telefono||"").replace(/\s/g,"")+'" style="color:#8fd0f2">'+esc(C.telefono||"")+'</a></div>';
+  document.getElementById("cMail").innerHTML = IC.mail+'<div><a href="mailto:'+(C.email||"")+'" style="color:#8fd0f2">'+esc(C.email||"")+'</a></div>';
+  document.getElementById("cHor").innerHTML = IC.reloj+'<div>'+esc(s.horario||"")+'</div>';
+  document.getElementById("wa").href = "https://wa.me/"+(C.whatsapp||"");
+  document.getElementById("mail").href = "mailto:"+(C.email||"");
+  window.conectarFormulario(document.getElementById("formContacto"), { asunto:"Mensaje de contacto — web NNGG Latina" });
+});
+</script>
+</body>
+</html>

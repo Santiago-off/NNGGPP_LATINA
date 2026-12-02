@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mesas y mapa — NNGG PP Latina</title>
+<meta name="description" content="Mapa de dónde está NNGG Latina y dónde montamos mesas informativas por los barrios del distrito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- Leaflet (mapa) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A==" crossorigin="">
+<link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<header class="pagina-cab">
+  <div class="contenedor">
+    <div class="migas"><a href="index.html">Inicio</a> / Mesas y mapa</div>
+    <h1>Dónde estamos y dónde nos verás</h1>
+    <p>Montamos mesas informativas por todo Latina para escucharte. Consulta el mapa y pásate a saludar. También puedes ver aquí nuestra sede de distrito.</p>
+  </div>
+</header>
+
+<section class="seccion">
+  <div class="contenedor">
+    <div class="mesas-layout">
+      <!-- Listado -->
+      <div>
+        <h3 style="margin-bottom:1rem">Próximas mesas y puntos habituales</h3>
+        <div id="listaMesas"></div>
+        <div class="caja-sede" id="cajaSede" style="margin-top:1.5rem">
+          <h3 style="font-size:1.15rem">Nuestra sede de distrito</h3>
+          <div class="dato-sede" id="sedeDir"></div>
+          <div class="dato-sede" id="sedeHorario"></div>
+          <a href="unete.html#sede" class="btn btn--fantasma btn--sm btn--bloque" style="background:#fff;color:var(--azul-pp);margin-top:.5rem">Cómo llegar y unirte</a>
+        </div>
+      </div>
+      <!-- Mapa -->
+      <div>
+        <div id="mapa"></div>
+        <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1rem;font-size:.85rem" class="texto-suave">
+          <span>🔵 Mesa próxima</span>
+          <span>⚪ Punto habitual</span>
+          <span>🏛️ Sede de distrito</span>
+        </div>
+        <p class="texto-suave" style="font-size:.82rem;margin-top:.8rem">Mapa © colaboradores de OpenStreetMap. Las ubicaciones son orientativas; confirma día y hora en nuestras redes o en la <a href="eventos.html">agenda</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion seccion--gris">
+  <div class="contenedor centrado">
+    <span class="eyebrow">¿Te apuntas a una mesa?</span>
+    <h2>Colabora en una mesa informativa</h2>
+    <p class="texto-suave limitar-texto">Estar en la calle y hablar con los vecinos es la mejor forma de empezar. Escríbenos y te decimos cuándo y dónde nos vemos.</p>
+    <a href="contacto.html" class="btn btn--primario">Quiero colaborar</a>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin=""></script>
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/mapa.js"></script>
+</body>
+</html>

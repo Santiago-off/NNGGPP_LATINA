@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eventos — NNGG PP Latina</title>
+<meta name="description" content="Agenda de Nuevas Generaciones del PP de Latina: asambleas, charlas, actividades y convivencias. Apúntate y participa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<header class="pagina-cab">
+  <div class="contenedor">
+    <div class="migas"><a href="index.html">Inicio</a> / Eventos</div>
+    <h1>Agenda y eventos</h1>
+    <p>Asambleas, charlas, actividades y convivencias. Todo lo que organizamos en el distrito. ¡Te esperamos!</p>
+  </div>
+</header>
+
+<section class="seccion">
+  <div class="contenedor">
+    <div id="filtros" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem"></div>
+    <div class="grid" style="gap:1rem" id="listaEventos"></div>
+    <div class="centrado" style="margin-top:3rem">
+      <p class="texto-suave">¿Quieres proponer una actividad o colaborar en la organización?</p>
+      <a href="contacto.html" class="btn btn--primario">Contáctanos</a>
+    </div>
+  </div>
+</section>
+
+<!-- Modal apuntarse -->
+<div class="modal-fondo" id="modal">
+  <div class="modal">
+    <button class="modal__cerrar" id="cerrarModal" aria-label="Cerrar">&times;</button>
+    <div id="modalContenido"></div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/formularios.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  var cont = document.getElementById("listaEventos");
+  var filtros = document.getElementById("filtros");
+  var tipos = ["Todos"].concat(Array.from(new Set(EVENTOS.map(function(e){return e.tipo;}))));
+  var tipoActivo = "Todos";
+
+  function colorTipo(t){
+    return {Mesa:"chip--mesa",Reunión:"chip--nngg","Formación":"chip--noticia",Convivencia:"chip--evento"}[t]||"chip--nngg";
+  }
+
+  function pintarFiltros(){
+    filtros.innerHTML = tipos.map(function(t){
+      var cl = t===tipoActivo?"btn--pp":"btn--secundario";
+      return '<button class="btn '+cl+' btn--sm" data-tipo="'+esc(t)+'">'+esc(t)+'</button>';
+    }).join("");
+    filtros.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click",function(){ tipoActivo=b.getAttribute("data-tipo"); pintar(); pintarFiltros(); });
+    });
+  }
+
+  function pintar(){
+    var lista = EVENTOS.filter(function(e){ return tipoActivo==="Todos"||e.tipo===tipoActivo; });
+    cont.innerHTML = lista.map(function(e){
+      var f = partesFecha(e.fecha);
+      var mes = fechaCorta(e.fecha).split(" ")[1];
+      return '<div class="tarjeta evento">'+
+        '<div class="evento__fecha"><div class="dia">'+f.dia+'</div><div class="mes">'+mes+'</div></div>'+
+        '<div class="evento__info">'+
+          '<span class="chip '+colorTipo(e.tipo)+'">'+esc(e.tipo)+'</span>'+
+          '<h3 style="margin-top:.4rem">'+esc(e.titulo)+'</h3>'+
+          '<div class="evento__meta"><span>🕒 '+esc(e.hora)+'</span><span>📍 '+esc(e.lugar)+'</span></div>'+
+          '<p class="texto-suave" style="margin:.5rem 0 0;font-size:.9rem">'+esc(e.descripcion)+'</p>'+
+        '</div>'+
+        '<button class="btn btn--primario btn--sm apuntar" data-id="'+e.id+'">Apuntarme</button>'+
+      '</div>';
+    }).join("");
+    cont.querySelectorAll(".apuntar").forEach(function(b){
+      b.addEventListener("click",function(){ abrirApuntarse(b.getAttribute("data-id")); });
+    });
+  }
+
+  function abrirApuntarse(id){
+    var e = EVENTOS.find(function(x){return x.id===id;});
+    window.abrirModalApuntarse(e);
+  }
+
+  pintarFiltros(); pintar();
+});
+</script>
+</body>
+</html>

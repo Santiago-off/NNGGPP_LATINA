@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foro — NNGG PP Latina</title>
+<meta name="description" content="Foro de participación de NNGG Latina: lectura pública para todos, publicación para miembros. Debate y propón ideas para el distrito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<header class="pagina-cab">
+  <div class="contenedor">
+    <div class="migas"><a href="index.html">Inicio</a> / Foro</div>
+    <h1>Foro de participación</h1>
+    <p>El espacio para debatir y construir juntos. <strong>Cualquiera puede leer</strong> los debates; <strong>para publicar hay que ser miembro</strong> e identificarse.</p>
+  </div>
+</header>
+
+<section class="seccion">
+  <div class="contenedor">
+    <!-- Aviso lectura/publicación -->
+    <div class="foro-aviso">
+      <span>⚑</span>
+      <div>
+        <strong>Lectura pública · Publicación privada.</strong>
+        Este foro es abierto a la lectura para dar transparencia a lo que debatimos. Para abrir un tema o responder necesitas ser afiliado o simpatizante registrado.
+        ¿Aún no lo eres? <a href="unete.html">Únete a NNGG Latina</a> y participa.
+      </div>
+    </div>
+
+    <div class="foro-layout">
+      <!-- Columna principal -->
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.3rem;flex-wrap:wrap">
+          <div id="estadoSesion" style="font-size:.9rem"></div>
+          <button class="btn btn--primario btn--sm" id="btnNuevo">+ Nueva publicación</button>
+        </div>
+        <div id="listaHilos"></div>
+      </div>
+
+      <!-- Lateral -->
+      <aside class="foro-lateral">
+        <div class="tarjeta" style="margin-bottom:1.2rem">
+          <h4>Categorías</h4>
+          <ul class="lista-categorias" id="listaCategorias"></ul>
+        </div>
+        <div class="tarjeta" style="margin-bottom:1.2rem">
+          <h4>Normas básicas</h4>
+          <ul style="font-size:.88rem;color:var(--gris-suave);padding-left:1.1rem;margin:0">
+            <li>Respeto siempre, también al que opina distinto.</li>
+            <li>Nada de insultos ni descalificaciones.</li>
+            <li>Propuestas concretas y constructivas.</li>
+            <li>Prohibido el spam y la publicidad.</li>
+          </ul>
+        </div>
+        <div class="caja-sede">
+          <h3 style="font-size:1.1rem">¿Quieres publicar?</h3>
+          <p style="font-size:.9rem;color:#dbe9f7">Hazte miembro de NNGG Latina y participa en los debates.</p>
+          <a href="unete.html" class="btn btn--fantasma btn--sm btn--bloque" style="background:#fff;color:var(--azul-pp)">Quiero unirme</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Modal identificación / publicación -->
+<div class="modal-fondo" id="modal">
+  <div class="modal">
+    <button class="modal__cerrar" id="cerrarModal" aria-label="Cerrar">&times;</button>
+    <div id="modalContenido"></div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/foro.js"></script>
+</body>
+</html>

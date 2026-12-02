@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Únete — NNGG PP Latina</title>
+<meta name="description" content="Únete a Nuevas Generaciones del PP de Latina. Inscríbete online o ven a la sede del distrito. Jóvenes con ganas de mejorar su barrio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<header class="pagina-cab">
+  <div class="contenedor">
+    <div class="migas"><a href="index.html">Inicio</a> / Únete</div>
+    <h1>Únete a NNGG Latina</h1>
+    <p>Da el paso. No necesitas experiencia ni carné político: solo ganas de aportar ideas y mejorar tu distrito. Elige cómo quieres empezar.</p>
+  </div>
+</header>
+
+<!-- Pasos -->
+<section class="seccion">
+  <div class="contenedor">
+    <div class="grid grid--3" style="margin-bottom:1rem">
+      <div class="tarjeta centrado">
+        <div class="tarjeta__icono" style="margin:0 auto 1rem">1</div>
+        <h3>Déjanos tus datos</h3>
+        <p>Rellena el formulario de abajo o pásate por la sede. Sin compromiso.</p>
+      </div>
+      <div class="tarjeta centrado">
+        <div class="tarjeta__icono" style="margin:0 auto 1rem">2</div>
+        <h3>Te contactamos</h3>
+        <p>Hablamos contigo, resolvemos tus dudas y te invitamos a la próxima actividad.</p>
+      </div>
+      <div class="tarjeta centrado">
+        <div class="tarjeta__icono" style="margin:0 auto 1rem">3</div>
+        <h3>Participa</h3>
+        <p>Ven a conocernos, propón en el foro y súmate a las mesas y eventos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Formulario + Sede -->
+<section class="seccion seccion--gris">
+  <div class="contenedor">
+    <div class="grid grid--2" style="gap:2.5rem;align-items:start">
+
+      <!-- FORMULARIO -->
+      <div class="tarjeta">
+        <span class="eyebrow">Inscripción online</span>
+        <h2 style="font-size:1.6rem">Quiero formar parte</h2>
+        <p class="texto-suave">Rellena tus datos y nos pondremos en contacto contigo. Elige si quieres afiliarte o empezar como simpatizante colaborando en actividades.</p>
+        <form class="formulario" id="formUnete" style="margin-top:1rem">
+          <div class="fila-2">
+            <div class="campo"><label>Nombre <span class="req">*</span></label><input name="nombre" required></div>
+            <div class="campo"><label>Apellidos <span class="req">*</span></label><input name="apellidos" required></div>
+          </div>
+          <div class="fila-2">
+            <div class="campo"><label>Email <span class="req">*</span></label><input type="email" name="email" required></div>
+            <div class="campo"><label>Teléfono <span class="req">*</span></label><input name="telefono" required></div>
+          </div>
+          <div class="fila-2">
+            <div class="campo"><label>Fecha de nacimiento</label><input type="date" name="nacimiento"></div>
+            <div class="campo"><label>Barrio de Latina</label>
+              <select name="barrio">
+                <option value="">Selecciona…</option>
+                <option>Los Cármenes</option><option>Puerta del Ángel</option><option>Lucero</option>
+                <option>Aluche</option><option>Campamento</option><option>Cuatro Vientos</option>
+                <option>Las Águilas</option><option>Otro / Fuera de Latina</option>
+              </select>
+            </div>
+          </div>
+          <div class="campo"><label>¿Cómo quieres participar? <span class="req">*</span></label>
+            <select name="modalidad" required>
+              <option value="">Selecciona…</option>
+              <option value="Afiliarme">Quiero afiliarme a NNGG</option>
+              <option value="Simpatizante">Quiero colaborar como simpatizante</option>
+              <option value="Solo información">De momento solo quiero información</option>
+            </select>
+          </div>
+          <div class="campo"><label>Cuéntanos qué te interesa (opcional)</label>
+            <textarea name="mensaje" placeholder="Temas que te preocupan del distrito, en qué te gustaría ayudar…"></textarea>
+          </div>
+          <div class="campo--check"><input type="checkbox" id="chk1" required>
+            <label for="chk1">He leído y acepto la <a href="#">política de privacidad</a> y que NNGG Latina trate mis datos para contactarme. <span class="req">*</span></label>
+          </div>
+          <div class="campo--check"><input type="checkbox" id="chk2">
+            <label for="chk2">Quiero recibir información sobre actividades y eventos por email/WhatsApp.</label>
+          </div>
+          <div class="form-ok"></div>
+          <div class="form-error"></div>
+          <button type="submit" class="btn btn--primario btn--bloque">Enviar mi solicitud</button>
+          <p class="texto-suave" style="font-size:.8rem;text-align:center;margin:0">¿Prefieres la afiliación oficial a nivel nacional? <a id="linkAfiliacion" href="#" target="_blank" rel="noopener">Hazlo en la web de NNGG</a>.</p>
+        </form>
+      </div>
+
+      <!-- SEDE -->
+      <div id="sede">
+        <div class="caja-sede" style="margin-bottom:1.5rem">
+          <span class="eyebrow" style="background:rgba(255,255,255,.14);color:#fff">Visítanos</span>
+          <h3>Ven a la sede del distrito</h3>
+          <p style="color:#dbe9f7">¿Prefieres conocernos en persona? Pásate por la sede del PP de Latina. Te enseñamos lo que hacemos y resolvemos tus dudas sin compromiso.</p>
+          <div class="dato-sede" id="sedeDir"></div>
+          <div class="dato-sede" id="sedeHorario"></div>
+          <div class="dato-sede" id="sedeTel"></div>
+          <div class="dato-sede" id="sedeMail"></div>
+          <a id="btnMapa" href="mesas.html" class="btn btn--fantasma btn--sm" style="background:#fff;color:var(--azul-pp)">Ver en el mapa</a>
+        </div>
+
+        <div class="tarjeta">
+          <h3>¿Tienes dudas antes de dar el paso?</h3>
+          <p class="texto-suave">Escríbenos por el canal que prefieras y te respondemos enseguida.</p>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <a id="waBtn" class="btn btn--secundario btn--sm" target="_blank" rel="noopener" href="#">WhatsApp</a>
+            <a id="mailBtn" class="btn btn--secundario btn--sm" href="#">Email</a>
+            <a href="contacto.html" class="btn btn--secundario btn--sm">Formulario de contacto</a>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--gris-borde);margin:1.3rem 0">
+          <h4 style="font-family:var(--titular);margin:0 0 .6rem">Síguenos</h4>
+          <div class="redes-grid" data-redes></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/datos.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/formularios.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  var C = CONFIG, s = C.sede||{};
+  document.getElementById("sedeDir").innerHTML = IC.pin+'<div><strong>'+esc(s.nombre||"")+'</strong><br>'+esc(s.direccion||"")+'</div>';
+  document.getElementById("sedeHorario").innerHTML = IC.reloj+'<div>'+esc(s.horario||"")+'</div>';
+  document.getElementById("sedeTel").innerHTML = IC.tel+'<div><a href="tel:'+(C.telefono||"").replace(/\s/g,"")+'" style="color:#8fd0f2">'+esc(C.telefono||"")+'</a></div>';
+  document.getElementById("sedeMail").innerHTML = IC.mail+'<div><a href="mailto:'+(C.email||"")+'" style="color:#8fd0f2">'+esc(C.email||"")+'</a></div>';
+  document.getElementById("btnMapa").href = "mesas.html";
+  document.getElementById("waBtn").href = "https://wa.me/"+(C.whatsapp||"");
+  document.getElementById("mailBtn").href = "mailto:"+(C.email||"");
+  document.getElementById("linkAfiliacion").href = C.urlAfiliacion||"#";
+
+  window.conectarFormulario(document.getElementById("formUnete"), { asunto:"Nueva solicitud para unirse — NNGG Latina" });
+});
+</script>
+</body>
+</html>
